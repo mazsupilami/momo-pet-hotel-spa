@@ -326,3 +326,9 @@ Ghi lại thứ tự các prompt trong cuộc trò chuyện với Claude Code v�
 - Giải thích: khách không đăng ký đặt lịch bằng phiên khách ẩn danh; lịch lưu trong database, hiện ở trang Lịch hẹn của tôi và menu tài khoản trên cùng trình duyệt; đổi máy, chế độ ẩn danh, xóa dữ liệu trình duyệt thì không thấy nữa (tiệm vẫn thấy trong Quản trị); tạo tài khoản từ phiên khách thì giữ lịch cũ.
 - Bỏ tab Lịch hẹn khỏi menu chính; "Lịch hẹn của tôi" luôn có trong menu tài khoản (kể cả chưa đăng nhập) và footer; huy hiệu số lịch sắp tới chuyển lên nút tài khoản; ở trang Lịch hẹn nút tài khoản được đánh dấu đang chọn.
 - (Giữa chừng) Menu tài khoản của admin có dòng mô tả bị cắt và có mục "Xem lại hướng dẫn nhanh" không cần thiết: đổi thành "Quản lý lịch hẹn, giá, khách hàng" (cho phép xuống dòng), bỏ mục hướng dẫn trong menu admin, không tự bật hướng dẫn khi admin xem website.
+
+## Prompt 30 — Kiểm tra lần cuối trước khi nộp (29/11/2026)
+
+**Prompt**: Dự án đã sẵn sàng nộp chưa? Kiểm tra lần cuối và đưa 2 link website, GitHub để nộp.
+
+**Kết quả**: chụp lại 12 ảnh màn hình theo menu mới (thêm tham số `?notour`, `?nopromo` để ảnh không bị hướng dẫn và pop-up che); kiểm tra repo Public và đã đồng bộ, các trang trên GitHub Pages trả về 200, website chạy bản mới nhất, báo cáo đủ 5 nội dung theo đề.

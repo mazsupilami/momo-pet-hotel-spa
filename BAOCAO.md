@@ -71,6 +71,7 @@ Website có 14 trang. Tất cả các trang khách dùng chung header (menu) và
 | 27 | Đăng xuất không được, không tạo được tài khoản khách | Sửa đăng xuất (Supabase trả 403), trang Đăng ký báo rõ; kiểm tra đủ module tài khoản cùng người dùng |
 | 28 | Ghi tài khoản vào báo cáo; hướng dẫn nhanh, menu tài khoản, tách lịch hẹn của admin | Mục Tài khoản dùng thử; hướng dẫn 5 bước; menu tài khoản sổ xuống; admin không có lịch hẹn cá nhân |
 | 29 | Có cần tab Lịch hẹn khi menu tài khoản đã có? Khách không tài khoản xem lịch ở đâu, có còn lưu? | Bỏ tab Lịch hẹn; Lịch hẹn của tôi luôn trong menu tài khoản; huy hiệu lên nút tài khoản; giải thích phiên khách lưu trên trình duyệt |
+| 30 | Kiểm tra lần cuối trước khi nộp | Chụp lại ảnh theo menu mới; kiểm tra repo, website, báo cáo |
 
 | Trang chủ | Về chúng tôi |
 |---|---|
