@@ -19,7 +19,7 @@ YOUTUBE_VIDEO = "BGgRwsH_8vE"  # video giới thiệu Momo trên kênh YouTube c
 MAP_Q = "177+T%C3%B4n+Th%E1%BA%A5t+Thuy%E1%BA%BFt,+Kh%C3%A1nh+H%E1%BB%99i,+H%E1%BB%93+Ch%C3%AD+Minh"
 
 
-ICON_V = "20261129k"
+ICON_V = "20261129l"
 
 
 def ic(name):
@@ -39,7 +39,7 @@ def head(title, desc):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261129k">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261129l">
 </head>"""
 
 
@@ -103,12 +103,11 @@ HEADER = f"""
             </div>
           </div>
         </div>
-        <a class="nav-link" href="bookings.html" data-nav="bookings">Lịch hẹn<span class="badge" id="booking-count" hidden>0</span></a>
         <a class="nav-link" href="contact.html" data-nav="contact">Liên hệ</a>
       </nav>
       <div class="header-actions">
         <div class="account-menu" id="account-menu">
-          <button type="button" class="account-link" data-nav="account" id="account-link" aria-haspopup="true" aria-expanded="false" aria-controls="account-drop">{ic('user')}<span id="account-label">Đăng nhập</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="account-link" data-nav="account" id="account-link" aria-haspopup="true" aria-expanded="false" aria-controls="account-drop">{ic('user')}<span id="account-label">Đăng nhập</span><span class="badge acc-badge" id="booking-count" hidden aria-label="Số lịch hẹn sắp tới">0</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="account-drop" id="account-drop" hidden></div>
         </div>
         <a href="services.html" class="btn" id="header-book">{ic('calendar')} Đặt lịch</a>
@@ -184,10 +183,10 @@ FOOTER = f"""
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-  <script src="assets/js/config.js?v=20261129k"></script>
-  <script src="assets/js/db.js?v=20261129k"></script>
-  <script src="assets/js/app.js?v=20261129k"></script>
-  <script src="assets/js/chatbot.js?v=20261129k"></script>
+  <script src="assets/js/config.js?v=20261129l"></script>
+  <script src="assets/js/db.js?v=20261129l"></script>
+  <script src="assets/js/app.js?v=20261129l"></script>
+  <script src="assets/js/chatbot.js?v=20261129l"></script>
 </body>
 </html>
 """
@@ -236,7 +235,7 @@ ADMIN_HEADER = f"""
   </header>
 """
 
-SCRIPTS = FOOTER[FOOTER.index('  <div class="toast"'):].replace('  <script src="assets/js/chatbot.js?v=20261129k"></script>\n', '')
+SCRIPTS = FOOTER[FOOTER.index('  <div class="toast"'):].replace('  <script src="assets/js/chatbot.js?v=20261129l"></script>\n', '')
 ADMIN_FOOTER = """
   <footer class="admin-footer">
     <div class="container">© 2026 Momo Pet Hotel &amp; Spa · Trang quản trị nội bộ · <a href="index.html">Về website</a></div>

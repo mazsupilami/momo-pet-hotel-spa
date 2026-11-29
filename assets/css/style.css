@@ -899,3 +899,8 @@ button.account-link { background: var(--paper); font: inherit; font-weight: 600;
 @media (max-width: 880px) { .account-link .chev { display: none; } }
 /* Điện thoại: menu tài khoản trải ngang, canh theo header */
 @media (max-width: 600px) { .account-menu { position: static; } .account-drop { left: 12px; right: 12px; top: calc(100% + 6px); width: auto; max-width: none; } }
+
+/* ---------- Huy hiệu số lịch trên nút tài khoản ---------- */
+.account-link { position: relative; }
+.acc-badge { position: absolute; top: -7px; right: -7px; min-width: 20px; height: 20px; padding: 0 5px; font-size: .72rem; line-height: 20px; box-shadow: 0 0 0 2px var(--paper); }
+.acc-badge[hidden] { display: none; }

@@ -6,7 +6,7 @@
   // ---------- Tiện ích ----------
   const esc = (v) =>
     String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const ic = (name) => `<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=20261129k#${name}"/></svg>`;
+  const ic = (name) => `<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=20261129l#${name}"/></svg>`;
   const money = (n) => Number(n).toLocaleString("vi-VN") + "đ";
   // Phụ thu theo cân nặng: dưới 10 kg giá niêm yết, 10–20 kg +30%, trên 20 kg +60%
   const WEIGHT_TIERS = [1, 1.3, 1.6];
@@ -157,7 +157,7 @@
     if (!auth.loggedIn) {
       html = `<div class="acc-head"><span class="acc-role">Khách</span><strong>Bạn chưa đăng nhập</strong><small>${upcoming.length ? "Lịch hẹn đang lưu trên trình duyệt này" : "Đặt lịch không cần tài khoản"}</small></div>
         ${bookingList}
-        <div class="acc-items">${item("login.html", "user", "Đăng nhập")}${item("register.html", "users", "Tạo tài khoản")}${upcoming.length ? item("bookings.html", "calendar", "Lịch hẹn trên trình duyệt này") : ""}${tourBtn}</div>`;
+        <div class="acc-items">${item("bookings.html", "calendar", "Lịch hẹn của tôi", upcoming.length ? `<span class="badge">${upcoming.length}</span>` : "")}${item("login.html", "user", "Đăng nhập")}${item("register.html", "users", "Tạo tài khoản")}${tourBtn}</div>`;
     } else if (admin) {
       html = `<div class="acc-head"><span class="acc-role admin">Quản trị viên</span><strong>Tài khoản quản trị</strong><small>Lịch hẹn của khách quản lý trong trang Quản trị</small></div>
         <div class="acc-items">${item("admin.html", "shield", "Trang quản trị")}${item("admin.html#tao-lich", "calendar", "Tạo lịch hẹn cho khách")}${item("account.html", "lock", "Đổi mật khẩu")}${tourBtn}${logoutBtn}</div>`;
@@ -318,7 +318,8 @@
 
   function initHeader() {
     const current = page === "service" ? "services" : page === "article" ? "news" : page;
-    const authPages = ["account", "login", "register", "forgot", "reset"];
+    // Lịch hẹn nằm trong menu tài khoản nên trang Lịch hẹn đánh dấu nút tài khoản
+    const authPages = ["account", "login", "register", "forgot", "reset", "bookings"];
     if (authPages.includes(current) && $("#account-link")) $("#account-link").setAttribute("aria-current", "page");
     const link = $(`.nav [data-nav="${current}"]`);
     if (link) link.setAttribute("aria-current", "page");
@@ -703,7 +704,7 @@
   let articlesCache = null;
   async function getArticles() {
     if (!articlesCache) {
-      const res = await fetch("data/articles.json?v=20261129k");
+      const res = await fetch("data/articles.json?v=20261129l");
       if (!res.ok) throw new Error("Không tải được bài viết.");
       articlesCache = (await res.json()).sort((a, b) => b.date.localeCompare(a.date));
     }
