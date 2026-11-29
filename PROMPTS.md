@@ -293,3 +293,13 @@ Ghi lại thứ tự các prompt trong cuộc trò chuyện với Claude Code v�
 - Kiểm tra trên website thật: dịch vụ đọc từ Supabase, thời tiết (Open-Meteo), chatbot AI Gemini, gợi ý địa chỉ và phí đưa đón (Nominatim, OSRM), tạm tính lưu trú, Turnstile. Điện thoại: 8 trang không tràn ngang ở khung 375px.
 - Chụp lại 12 ảnh màn hình từ website đã deploy (kể cả pop-up ưu đãi) cho BAOCAO.md.
 - (Giữa chừng) Tab Khách hàng hiện cả tài khoản quản trị "(chưa có tên) Quản trị" vì hàm lấy mọi tài khoản email. Đã lọc bỏ tài khoản quản trị khỏi tab này.
+
+## Prompt 27 — Đăng xuất không được, không tạo được tài khoản khách (29/11/2026)
+
+**Prompt**: Đang đăng nhập admin, bấm đăng xuất vẫn không thoát; tạo tài khoản khách mới cũng không được. Kiểm tra cẩn thận module tài khoản, cần đăng nhập thì báo để người dùng đăng nhập.
+
+**Kết quả**:
+- Nguyên nhân đăng xuất: Supabase trả 403 cho `/auth/v1/logout`, thư viện coi là lỗi nên giữ phiên; trang Đăng nhập thấy còn phiên admin nên chuyển ngược về Quản trị. Sửa `DB.signOut()`: lỗi thì xóa phiên trên trình duyệt (`scope: "local"`, sau đó xóa khóa phiên), kiểm tra lại, xóa luôn lịch sử chat.
+- Trang Đăng ký trước đây tự chuyển trang khi đang đăng nhập (nên trông như không tạo được tài khoản); nay báo rõ kèm nút Đăng xuất.
+- Thử trên website thật: admin đăng xuất được; người dùng tự đăng ký "Khách thử 2" (Claude không nhập mật khẩu, không tích ô xác minh); trang Tài khoản, sửa hồ sơ, form tự điền, chặn trang Quản trị, khách đăng xuất, đăng nhập sai/đúng đều đạt.
+- Lưu ý: trình duyệt có thể giữ trang cũ tới 10 phút sau khi cập nhật; dùng Ctrl+F5 nếu thấy lỗi cũ.

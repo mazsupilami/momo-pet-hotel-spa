@@ -199,6 +199,12 @@ Mã tạo bảng và quy tắc bảo mật (Row Level Security) nằm trong `sup
 | Phiên khách gọi hàm danh sách khách hàng | Gọi `admin_list_customers` khi không phải admin | Bị chặn |
 | Khách gửi lịch kèm trạng thái "Đã xác nhận", tự đổi trạng thái | Gọi thẳng database bằng phiên khách | Lịch lưu thành "Chờ xác nhận"; đổi trạng thái bị chặn |
 | Khách ẩn danh gửi đánh giá | Gọi hàm gửi đánh giá | Bị chặn |
+| Đăng xuất (admin) không thoát | Bấm Đăng xuất ở trang Quản trị | **Lỗi, đã sửa**: Supabase trả 403 cho lệnh hủy phiên nên thư viện giữ phiên; nay luôn xóa phiên trên trình duyệt. Thử lại: về trang Đăng nhập, mở `admin.html` bị chuyển về đăng nhập |
+| Tạo tài khoản khách khi đang là admin | Mở trang Đăng ký | **Đã sửa**: trước đây tự chuyển trang không báo; nay báo đang đăng nhập và có nút Đăng xuất |
+| Đăng ký khách mới (Khách thử 2) | Người dùng tự nhập và tích ô xác minh | Vào trang Tài khoản, hồ sơ lưu đúng |
+| Trang Tài khoản của khách | Sửa số điện thoại, mở form đặt lịch, mở trang Quản trị | Lưu được; form tự điền; trang Quản trị báo không có quyền |
+| Khách đăng xuất | Bấm Đăng xuất | Về trang Đăng nhập; mở Tài khoản bị chuyển về đăng nhập |
+| Đăng nhập sai / đúng mật khẩu | Người dùng tự thử | Sai: báo lỗi tiếng Việt; đúng: vào trang Tài khoản |
 | Chống spam (Turnstile) | Tạo phiên khách không có mã / mã giả; khách mới bấm đặt lịch khi chưa tích ô | Supabase từ chối; website báo cần tích ô xác minh |
 | Quản trị: vai trò, cập nhật trực tiếp | Mở trang Quản trị trên website thật | Hiện "Quản trị viên", "Đang cập nhật trực tiếp"; lịch mới bật thông báo qua Realtime |
 | Quản trị: tạo và sửa lịch lưu trú | Tạo Deluxe 2 đêm, sửa giờ, cân nặng, ngày trả thành 3 đêm | Đạt, không nhân đôi dòng |
