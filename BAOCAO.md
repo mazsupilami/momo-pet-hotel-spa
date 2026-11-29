@@ -55,6 +55,7 @@ Website có 14 trang. Tất cả các trang khách dùng chung header (menu) và
 | 23 | Tạo Turnstile giúp | Tạo widget, gắn Site key, bật CAPTCHA, kiểm tra chặn đúng |
 | 24 | Chạy kiểm thử phía Quản trị | Đạt các bước; sửa lỗi admin sửa hồ sơ khách |
 | 25 | Có nên bỏ "Tải file .ics"? | Gộp thành một nút "Thêm vào lịch", giữ link nhỏ cho iPhone/Outlook |
+| 26 | Vì sao thanh dọc trên điện thoại ít kênh hơn? Kiểm tra lần cuối trước khi nộp | Giải thích thiết kế; kiểm tra repo Public, 14 trang, API, giao diện điện thoại; chụp lại ảnh báo cáo |
 
 | Trang chủ | Về chúng tôi |
 |---|---|
@@ -62,7 +63,7 @@ Website có 14 trang. Tất cả các trang khách dùng chung header (menu) và
 
 | Dịch vụ | Chi tiết dịch vụ |
 |---|---|
-| ![Dịch vụ](docs/screenshots/services.png) | ![Chi tiết dịch vụ](docs/screenshots/service-detail.jpg) |
+| ![Dịch vụ](docs/screenshots/services.png) | ![Chi tiết dịch vụ](docs/screenshots/service-detail.png) |
 
 | Liên hệ (Google Map) | Lịch hẹn của tôi |
 |---|---|
@@ -79,6 +80,12 @@ Website có 14 trang. Tất cả các trang khách dùng chung header (menu) và
 | Cẩm nang | Bài viết |
 |---|---|
 | ![Cẩm nang](docs/screenshots/cam-nang.png) | ![Bài viết](docs/screenshots/bai-viet.png) |
+
+| Pop-up ưu đãi khách mới (Trang chủ) |  |
+|---|---|
+| ![Pop-up ưu đãi](docs/screenshots/promo-popup.png) |  |
+
+Ảnh chụp từ website đã deploy ngày 29/11/2026. Giao diện điện thoại đã kiểm thử ở khung 375px (xem mục 3.8b).
 
 ## 3. Các chức năng được thực hiện
 

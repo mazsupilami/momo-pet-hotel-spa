@@ -282,3 +282,13 @@ Ghi lại thứ tự các prompt trong cuộc trò chuyện với Claude Code v�
 **Đánh giá**: không nên bỏ hẳn vì file .ics là cách thêm lịch trên iPhone (ứng dụng Lịch), Outlook, Mac; vấn đề là hai nút ngang nhau và chữ ".ics" khó hiểu.
 
 **Kết quả**: chỉ còn một nút "Thêm vào lịch" (Google Calendar); bên dưới là dòng nhỏ "Dùng iPhone hoặc Outlook? Tải về lịch". Áp dụng ở ô "Đã nhận lịch hẹn" và trang Lịch hẹn.
+
+## Prompt 26 — Thanh dọc trên điện thoại, kiểm tra lần cuối trước khi nộp (29/11/2026)
+
+**Prompt**: Vì sao trên điện thoại thanh dọc chỉ có Zalo, Messenger, số điện thoại trong khi bản máy tính có thêm mạng xã hội? Kiểm tra lần cuối giao diện máy tính và điện thoại, tính năng, API; xem lại yêu cầu nộp bài và chuẩn bị đủ.
+
+**Kết quả**:
+- Thanh dọc trên điện thoại cố ý chỉ giữ 3 kênh liên hệ trực tiếp để không che nội dung; Facebook, Instagram, YouTube vẫn có ở footer.
+- Đề yêu cầu nộp link GitHub (có báo cáo, mã nguồn, để Public) và link website đã deploy. Repo Public; 14 trang, BAOCAO.md, README.md trên GitHub Pages đều trả về 200; mọi trang khách có menu liên kết và logo; Google Map và 2 video YouTube đã nhúng.
+- Kiểm tra trên website thật: dịch vụ đọc từ Supabase, thời tiết (Open-Meteo), chatbot AI Gemini, gợi ý địa chỉ và phí đưa đón (Nominatim, OSRM), tạm tính lưu trú, Turnstile. Điện thoại: 8 trang không tràn ngang ở khung 375px.
+- Chụp lại 12 ảnh màn hình từ website đã deploy (kể cả pop-up ưu đãi) cho BAOCAO.md.
