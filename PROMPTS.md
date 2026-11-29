@@ -315,3 +315,4 @@ Ghi lại thứ tự các prompt trong cuộc trò chuyện với Claude Code v�
 - Hướng dẫn nhanh: tự hiện lần đầu (5 bước trên máy tính, 4 bước trên điện thoại), có Bỏ qua / Quay lại / Tiếp, phím mũi tên và Esc; nhớ đã xem; xem lại trong menu tài khoản; pop-up ưu đãi không chồng lên hướng dẫn.
 - Admin: huy hiệu Lịch hẹn ẩn, trang Lịch hẹn của tôi hiện thông báo và nút vào trang Quản trị.
 - Thử trên máy: hướng dẫn đủ bước, lưu trạng thái, xem lại được; menu tài khoản khi chưa đăng nhập; điện thoại không tràn ngang (sửa menu lệch ra ngoài mép trái).
+- Thử trên website thật với tài khoản khách: menu tài khoản hiện đúng vai trò, lịch sắp tới; đăng xuất ngay trong menu được. Lỗi tìm thấy: hướng dẫn bật khi tab Chrome đang chạy nền nên chọn bước của điện thoại, khi phóng to thì khung viền co về góc trái; sửa: chỉ bật khi tab hiển thị, tính lại bước khi đổi kích thước.

@@ -222,6 +222,8 @@ Mã tạo bảng và quy tắc bảo mật (Row Level Security) nằm trong `sup
 | Khách đăng xuất | Bấm Đăng xuất | Về trang Đăng nhập; mở Tài khoản bị chuyển về đăng nhập |
 | Đăng nhập sai / đúng mật khẩu | Người dùng tự thử | Sai: báo lỗi tiếng Việt; đúng: vào trang Tài khoản |
 | Đăng nhập admin, tab Khách hàng, admin đăng xuất | Người dùng đăng nhập; Claude kiểm tra | Vào trang Quản trị; tab Khách hàng có tài khoản mới, không có admin; đăng xuất thoát thật |
+| Menu tài khoản của khách | Đăng nhập Khách thử 1, Khách thử 2 trên website thật | Hiện vai trò, tên, email, lịch sắp tới, huy hiệu số lịch; đăng xuất ngay trong menu |
+| Hướng dẫn nhanh khi tab mở ở chế độ nền | Mở website ở tab nền rồi phóng to cửa sổ | **Lỗi, đã sửa**: khung viền co về góc trái; nay chỉ bật khi tab hiển thị và tính lại bước khi đổi kích thước |
 | Chống spam (Turnstile) | Tạo phiên khách không có mã / mã giả; khách mới bấm đặt lịch khi chưa tích ô | Supabase từ chối; website báo cần tích ô xác minh |
 | Quản trị: vai trò, cập nhật trực tiếp | Mở trang Quản trị trên website thật | Hiện "Quản trị viên", "Đang cập nhật trực tiếp"; lịch mới bật thông báo qua Realtime |
 | Quản trị: tạo và sửa lịch lưu trú | Tạo Deluxe 2 đêm, sửa giờ, cân nặng, ngày trả thành 3 đêm | Đạt, không nhân đôi dòng |
