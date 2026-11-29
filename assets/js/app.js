@@ -6,7 +6,7 @@
   // ---------- Tiện ích ----------
   const esc = (v) =>
     String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const ic = (name) => `<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=20261129j#${name}"/></svg>`;
+  const ic = (name) => `<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=20261129k#${name}"/></svg>`;
   const money = (n) => Number(n).toLocaleString("vi-VN") + "đ";
   // Phụ thu theo cân nặng: dưới 10 kg giá niêm yết, 10–20 kg +30%, trên 20 kg +60%
   const WEIGHT_TIERS = [1, 1.3, 1.6];
@@ -235,12 +235,21 @@
       } catch {
         return;
       }
+      // Tab đang chạy nền (chưa hiển thị): đợi người dùng mở tab rồi mới hiện
+      if (document.hidden) {
+        document.addEventListener("visibilitychange", () => setTimeout(() => startTour(false), 600), { once: true });
+        return;
+      }
     }
-    const small = window.matchMedia("(max-width: 880px)").matches;
-    const visible = (el) => el && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden";
-    const steps = TOUR_STEPS.map((s) => ({ ...s, el: document.querySelector(small && s.mobile ? s.mobile : s.sel) })).filter(
-      (s, i, arr) => visible(s.el) && arr.findIndex((x) => x.el === s.el) === i
-    );
+    const visible = (el) => el && el.getClientRects().length && el.getBoundingClientRect().width > 0 && getComputedStyle(el).visibility !== "hidden";
+    // Chọn bước theo bố cục hiện tại (máy tính / điện thoại); gọi lại khi đổi kích thước màn hình
+    const buildSteps = () => {
+      const small = window.matchMedia("(max-width: 880px)").matches;
+      return TOUR_STEPS.map((s) => ({ ...s, el: document.querySelector(small && s.mobile ? s.mobile : s.sel) })).filter(
+        (s, i, arr) => visible(s.el) && arr.findIndex((x) => x.el === s.el) === i
+      );
+    };
+    let steps = buildSteps();
     if (!steps.length) return;
     const layer = document.createElement("div");
     layer.className = "tour";
@@ -252,6 +261,14 @@
     const card = layer.querySelector(".tour-card");
     let i = 0;
     const place = () => {
+      if (!visible(steps[i].el)) {
+        const title = steps[i].title;
+        steps = buildSteps();
+        if (!steps.length) return endTour();
+        const same = steps.findIndex((x) => x.title === title);
+        i = same >= 0 ? same : Math.min(i, steps.length - 1);
+        return show();
+      }
       const r = steps[i].el.getBoundingClientRect();
       const pad = 6;
       Object.assign(ring.style, { top: r.top - pad + "px", left: r.left - pad + "px", width: r.width + pad * 2 + "px", height: r.height + pad * 2 + "px" });
@@ -686,7 +703,7 @@
   let articlesCache = null;
   async function getArticles() {
     if (!articlesCache) {
-      const res = await fetch("data/articles.json?v=20261129j");
+      const res = await fetch("data/articles.json?v=20261129k");
       if (!res.ok) throw new Error("Không tải được bài viết.");
       articlesCache = (await res.json()).sort((a, b) => b.date.localeCompare(a.date));
     }
