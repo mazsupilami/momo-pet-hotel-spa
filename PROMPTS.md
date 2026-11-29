@@ -303,3 +303,4 @@ Ghi lại thứ tự các prompt trong cuộc trò chuyện với Claude Code v�
 - Trang Đăng ký trước đây tự chuyển trang khi đang đăng nhập (nên trông như không tạo được tài khoản); nay báo rõ kèm nút Đăng xuất.
 - Thử trên website thật: admin đăng xuất được; người dùng tự đăng ký "Khách thử 2" (Claude không nhập mật khẩu, không tích ô xác minh); trang Tài khoản, sửa hồ sơ, form tự điền, chặn trang Quản trị, khách đăng xuất, đăng nhập sai/đúng đều đạt.
 - Lưu ý: trình duyệt có thể giữ trang cũ tới 10 phút sau khi cập nhật; dùng Ctrl+F5 nếu thấy lỗi cũ.
+- Phía admin: đăng nhập vào thẳng trang Quản trị; tab Khách hàng có "Khách thử 2", không còn dòng quản trị; admin đăng xuất xong mở lại `admin.html` bị chuyển về đăng nhập.
