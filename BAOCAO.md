@@ -70,6 +70,7 @@ Website có 14 trang. Tất cả các trang khách dùng chung header (menu) và
 | 26 | Vì sao thanh dọc trên điện thoại ít kênh hơn? Kiểm tra lần cuối trước khi nộp | Giải thích thiết kế; kiểm tra repo Public, 14 trang, API, giao diện điện thoại; chụp lại ảnh báo cáo |
 | 27 | Đăng xuất không được, không tạo được tài khoản khách | Sửa đăng xuất (Supabase trả 403), trang Đăng ký báo rõ; kiểm tra đủ module tài khoản cùng người dùng |
 | 28 | Ghi tài khoản vào báo cáo; hướng dẫn nhanh, menu tài khoản, tách lịch hẹn của admin | Mục Tài khoản dùng thử; hướng dẫn 5 bước; menu tài khoản sổ xuống; admin không có lịch hẹn cá nhân |
+| 29 | Có cần tab Lịch hẹn khi menu tài khoản đã có? Khách không tài khoản xem lịch ở đâu, có còn lưu? | Bỏ tab Lịch hẹn; Lịch hẹn của tôi luôn trong menu tài khoản; huy hiệu lên nút tài khoản; giải thích phiên khách lưu trên trình duyệt |
 
 | Trang chủ | Về chúng tôi |
 |---|---|
@@ -224,6 +225,7 @@ Mã tạo bảng và quy tắc bảo mật (Row Level Security) nằm trong `sup
 | Đăng nhập admin, tab Khách hàng, admin đăng xuất | Người dùng đăng nhập; Claude kiểm tra | Vào trang Quản trị; tab Khách hàng có tài khoản mới, không có admin; đăng xuất thoát thật |
 | Menu tài khoản của khách | Đăng nhập Khách thử 1, Khách thử 2 trên website thật | Hiện vai trò, tên, email, lịch sắp tới, huy hiệu số lịch; đăng xuất ngay trong menu |
 | Hướng dẫn nhanh khi tab mở ở chế độ nền | Mở website ở tab nền rồi phóng to cửa sổ | **Lỗi, đã sửa**: khung viền co về góc trái; nay chỉ bật khi tab hiển thị và tính lại bước khi đổi kích thước |
+| Menu tài khoản của admin, trang Lịch hẹn của tôi khi là admin | Người dùng đăng nhập admin | Nhãn Quản trị viên, không có huy hiệu số lịch; trang Lịch hẹn báo không có lịch cá nhân, có nút vào Quản trị |
 | Chống spam (Turnstile) | Tạo phiên khách không có mã / mã giả; khách mới bấm đặt lịch khi chưa tích ô | Supabase từ chối; website báo cần tích ô xác minh |
 | Quản trị: vai trò, cập nhật trực tiếp | Mở trang Quản trị trên website thật | Hiện "Quản trị viên", "Đang cập nhật trực tiếp"; lịch mới bật thông báo qua Realtime |
 | Quản trị: tạo và sửa lịch lưu trú | Tạo Deluxe 2 đêm, sửa giờ, cân nặng, ngày trả thành 3 đêm | Đạt, không nhân đôi dòng |

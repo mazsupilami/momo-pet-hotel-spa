@@ -316,3 +316,12 @@ Ghi lại thứ tự các prompt trong cuộc trò chuyện với Claude Code v�
 - Admin: huy hiệu Lịch hẹn ẩn, trang Lịch hẹn của tôi hiện thông báo và nút vào trang Quản trị.
 - Thử trên máy: hướng dẫn đủ bước, lưu trạng thái, xem lại được; menu tài khoản khi chưa đăng nhập; điện thoại không tràn ngang (sửa menu lệch ra ngoài mép trái).
 - Thử trên website thật với tài khoản khách: menu tài khoản hiện đúng vai trò, lịch sắp tới; đăng xuất ngay trong menu được. Lỗi tìm thấy: hướng dẫn bật khi tab Chrome đang chạy nền nên chọn bước của điện thoại, khi phóng to thì khung viền co về góc trái; sửa: chỉ bật khi tab hiển thị, tính lại bước khi đổi kích thước.
+- Phía admin (người dùng đăng nhập): menu tài khoản hiện "Quản trị viên" với Trang quản trị, Tạo lịch hẹn cho khách, Đổi mật khẩu, Đăng xuất; không có huy hiệu số lịch; trang Lịch hẹn của tôi báo tài khoản quản trị không có lịch cá nhân.
+
+## Prompt 29 — Bỏ tab Lịch hẹn; lịch của khách không có tài khoản (29/11/2026)
+
+**Prompt**: Menu tài khoản đã có lịch hẹn thì có cần tab Lịch hẹn trên menu? Khách không đăng ký vẫn đặt lịch được không, lịch hiện ở đâu, vào lại có còn không? (Sau đó: bỏ tab Lịch hẹn.)
+
+**Kết quả**:
+- Giải thích: khách không đăng ký đặt lịch bằng phiên khách ẩn danh; lịch lưu trong database, hiện ở trang Lịch hẹn của tôi và menu tài khoản trên cùng trình duyệt; đổi máy, chế độ ẩn danh, xóa dữ liệu trình duyệt thì không thấy nữa (tiệm vẫn thấy trong Quản trị); tạo tài khoản từ phiên khách thì giữ lịch cũ.
+- Bỏ tab Lịch hẹn khỏi menu chính; "Lịch hẹn của tôi" luôn có trong menu tài khoản (kể cả chưa đăng nhập) và footer; huy hiệu số lịch sắp tới chuyển lên nút tài khoản; ở trang Lịch hẹn nút tài khoản được đánh dấu đang chọn.

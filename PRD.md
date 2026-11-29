@@ -85,6 +85,7 @@ Mọi trang có chung header và footer, trong đó có đủ link tới các tr
 | F36 | Gợi ý địa chỉ đưa đón (tối đa 5 địa chỉ trong TP.HCM), hiện rõ địa chỉ đã chọn trước khi tính phí | — | — |
 | F37 | Menu tài khoản sổ xuống ở góc phải: vai trò (Khách / Khách hàng / Quản trị viên), tối đa 3 lịch hẹn sắp tới, các mục nhanh, đăng xuất ngay trong menu, xem lại hướng dẫn | select | `bookings`, `profiles` |
 | F38 | Hướng dẫn nhanh lần đầu vào website (5 bước, điện thoại 4 bước), xem lại trong menu tài khoản | — | — |
+| F40 | Menu chính bỏ tab Lịch hẹn; "Lịch hẹn của tôi" trong menu tài khoản (mọi vai trò khách) và footer; huy hiệu số lịch sắp tới trên nút tài khoản | — | — |
 | F39 | Tài khoản quản trị không có lịch hẹn cá nhân: không hiện huy hiệu, trang Lịch hẹn của tôi chuyển sang trang Quản trị | — | — |
 | F22 | Ưu đãi (khách mới, thẻ 10+1, lưu trú từ 5 đêm) và Cam kết chất lượng (quy trình xử lý phản hồi) | — | — |
 

@@ -33,6 +33,7 @@ Website thương hiệu hư cấu **Momo Pet Hotel & Spa** (khách sạn và spa
 - Loại gói xác định theo `unit`: "đêm" = khách sạn, "ngày" = trông giữ, còn lại theo lần (`svcKind()` trong `app.js`). Tạm tính dùng `estimateBooking()` ở form, trang Lịch hẹn và doanh thu Quản trị; sửa công thức giá thì sửa một chỗ này.
 - Trigger `bookings_guard` mới nhất nằm trong `supabase/qa_fixes.sql`; sửa luật lịch hẹn thì sửa file này.
 - Trang Quản trị hiện vai trò "Quản trị viên", không in email ra màn hình (email chỉ trong tooltip).
+- Menu chính: Trang chủ, Về chúng tôi, Dịch vụ & Giá, Cẩm nang, Liên hệ. Không có tab Lịch hẹn: "Lịch hẹn của tôi" nằm trong menu tài khoản (luôn có, kể cả khách chưa đăng nhập) và ở footer; huy hiệu số lịch (`#booking-count`) nằm trên nút tài khoản.
 - Nút tài khoản ở header là menu sổ xuống (`refreshAccountLink()`, `initAccountMenu()` trong `app.js`); đăng xuất gọi `DB.signOut()` (luôn xóa phiên trên trình duyệt kể cả khi Supabase báo lỗi).
 - Hướng dẫn nhanh: `TOUR_STEPS` trong `app.js`; thêm bước thì trỏ tới phần tử luôn có trên mọi trang khách.
 - Tài khoản quản trị không hiện lịch hẹn cá nhân ở trang khách; lịch đặt hộ khách chỉ quản lý trong `admin.html`.
