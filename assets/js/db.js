@@ -160,8 +160,28 @@
       if (error) throw authError(error);
     },
 
+    // Đăng xuất. Nếu Supabase từ chối lệnh hủy phiên trên máy chủ (ví dụ trả 403) thì thư viện giữ nguyên phiên,
+    // nên luôn xóa phiên trên trình duyệt này và kiểm tra lại cho chắc đã thoát.
     async signOut() {
-      if (sb) await sb.auth.signOut();
+      if (!sb) return;
+      try {
+        const { error } = await sb.auth.signOut();
+        if (error) console.warn("Đăng xuất trên máy chủ lỗi, xóa phiên trên trình duyệt:", error.message);
+      } catch (e) {
+        console.warn("Đăng xuất lỗi:", e);
+      }
+      if (await currentUser()) await sb.auth.signOut({ scope: "local" }).catch(() => {});
+      if (await currentUser()) {
+        try {
+          Object.keys(localStorage)
+            .filter((k) => k.startsWith("sb-") && k.includes("-auth-token"))
+            .forEach((k) => localStorage.removeItem(k));
+        } catch {}
+      }
+      try {
+        sessionStorage.removeItem("momo-chat-v1");
+        sessionStorage.removeItem("momo-chat-ai-v1");
+      } catch {}
     },
 
     // Gửi email chứa liên kết đặt lại mật khẩu. Liên kết mở reset-password.html.

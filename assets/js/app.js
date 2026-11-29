@@ -6,7 +6,7 @@
   // ---------- Tiện ích ----------
   const esc = (v) =>
     String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const ic = (name) => `<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=20261129f#${name}"/></svg>`;
+  const ic = (name) => `<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=20261129g#${name}"/></svg>`;
   const money = (n) => Number(n).toLocaleString("vi-VN") + "đ";
   // Phụ thu theo cân nặng: dưới 10 kg giá niêm yết, 10–20 kg +30%, trên 20 kg +60%
   const WEIGHT_TIERS = [1, 1.3, 1.6];
@@ -524,7 +524,7 @@
   let articlesCache = null;
   async function getArticles() {
     if (!articlesCache) {
-      const res = await fetch("data/articles.json?v=20261129f");
+      const res = await fetch("data/articles.json?v=20261129g");
       if (!res.ok) throw new Error("Không tải được bài viết.");
       articlesCache = (await res.json()).sort((a, b) => b.date.localeCompare(a.date));
     }
@@ -1076,8 +1076,21 @@
   // ---------- Đăng ký ----------
   async function initRegister() {
     showDbNotice();
-    if ((await DB.getAuth()).loggedIn) return afterLogin();
     const f = $("#register-form");
+    const current = await DB.getAuth();
+    if (current.loggedIn) {
+      // Đang đăng nhập (khách hoặc admin): báo rõ thay vì tự chuyển trang
+      const admin = await DB.isAdmin();
+      f.hidden = true;
+      authNotice(
+        `Bạn đang đăng nhập bằng ${admin ? "<strong>tài khoản quản trị</strong>" : "tài khoản <strong>" + esc(current.email) + "</strong>"}. Đăng xuất để tạo tài khoản khách mới.<br><button type="button" class="btn btn-small btn-outline" id="reg-logout" style="margin-top:10px">${ic("logout")} Đăng xuất</button> <a class="btn btn-small" href="${admin ? "admin.html" : "account.html"}" style="margin-top:10px">${admin ? "Về trang Quản trị" : "Về tài khoản"}</a>`
+      );
+      $("#reg-logout").addEventListener("click", async () => {
+        await DB.signOut();
+        location.reload();
+      });
+      return;
+    }
     const cap = mountCaptcha(f);
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
