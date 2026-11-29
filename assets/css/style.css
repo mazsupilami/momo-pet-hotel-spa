@@ -904,3 +904,5 @@ button.account-link { background: var(--paper); font: inherit; font-weight: 600;
 .account-link { position: relative; }
 .acc-badge { position: absolute; top: -7px; right: -7px; min-width: 20px; height: 20px; padding: 0 5px; font-size: .72rem; line-height: 20px; box-shadow: 0 0 0 2px var(--paper); }
 .acc-badge[hidden] { display: none; }
+
+.acc-head small { white-space: normal; }

@@ -325,3 +325,4 @@ Ghi lại thứ tự các prompt trong cuộc trò chuyện với Claude Code v�
 **Kết quả**:
 - Giải thích: khách không đăng ký đặt lịch bằng phiên khách ẩn danh; lịch lưu trong database, hiện ở trang Lịch hẹn của tôi và menu tài khoản trên cùng trình duyệt; đổi máy, chế độ ẩn danh, xóa dữ liệu trình duyệt thì không thấy nữa (tiệm vẫn thấy trong Quản trị); tạo tài khoản từ phiên khách thì giữ lịch cũ.
 - Bỏ tab Lịch hẹn khỏi menu chính; "Lịch hẹn của tôi" luôn có trong menu tài khoản (kể cả chưa đăng nhập) và footer; huy hiệu số lịch sắp tới chuyển lên nút tài khoản; ở trang Lịch hẹn nút tài khoản được đánh dấu đang chọn.
+- (Giữa chừng) Menu tài khoản của admin có dòng mô tả bị cắt và có mục "Xem lại hướng dẫn nhanh" không cần thiết: đổi thành "Quản lý lịch hẹn, giá, khách hàng" (cho phép xuống dòng), bỏ mục hướng dẫn trong menu admin, không tự bật hướng dẫn khi admin xem website.
