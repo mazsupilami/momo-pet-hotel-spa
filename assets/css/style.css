@@ -858,3 +858,44 @@ html { scroll-padding-top: 96px; }
 .cal-alt a { font-weight: 600; }
 .booking-actions .cal-links { margin-left: auto; align-items: flex-end; }
 @media (max-width: 600px) { .booking-actions .cal-links { margin-left: 0; align-items: flex-start; } }
+
+/* ---------- Menu tài khoản sổ xuống ---------- */
+.account-menu { position: relative; }
+button.account-link { background: var(--paper); font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer; }
+.account-link .chev { width: 14px; height: 14px; transition: transform .2s; }
+.account-link[aria-expanded="true"] { border-color: var(--brand); color: var(--brand); }
+.account-link[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.account-drop { position: absolute; right: 0; top: calc(100% + 10px); width: 300px; max-width: calc(100vw - 24px); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px rgba(20, 33, 61, .18); padding: 8px; z-index: 80; }
+.account-drop[hidden] { display: none; }
+.acc-head { padding: 12px 12px 10px; border-bottom: 1px solid var(--line); }
+.acc-head strong { display: block; font-size: 1rem; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acc-head small { display: block; color: var(--muted); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acc-role { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-dark); background: var(--brand-soft); padding: 2px 8px; border-radius: 999px; }
+.acc-role.admin { color: #fff; background: var(--ink); }
+.acc-bookings { padding: 8px 4px; border-bottom: 1px solid var(--line); }
+.acc-title { display: block; font-size: .75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding: 4px 8px; }
+.acc-bookings a { display: block; padding: 8px; border-radius: 10px; text-decoration: none; color: var(--ink); }
+.acc-bookings a:hover { background: var(--bg); }
+.acc-bookings strong { display: block; font-size: .9rem; }
+.acc-bookings small { color: var(--muted); font-size: .8rem; }
+.acc-items { display: grid; padding-top: 6px; }
+.acc-items a, .acc-items button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; background: none; border-radius: 10px; font: inherit; font-size: .93rem; color: var(--ink); text-decoration: none; cursor: pointer; text-align: left; }
+.acc-items a:hover, .acc-items button:hover, .acc-items a:focus-visible, .acc-items button:focus-visible { background: var(--brand-soft); color: var(--brand-dark); }
+.acc-items .i { width: 18px; height: 18px; color: var(--brand); flex: none; }
+.acc-items .badge { margin-left: auto; }
+.acc-items .danger, .acc-items .danger .i { color: #b42318; }
+.acc-items .danger:hover { background: #fdecea; color: #b42318; }
+
+/* ---------- Hướng dẫn nhanh ---------- */
+.tour { position: fixed; inset: 0; z-index: 200; }
+.tour-ring { position: fixed; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(20, 33, 61, .55), 0 0 0 3px var(--accent); transition: all .25s ease; pointer-events: none; }
+.tour-card { position: fixed; background: var(--paper); border-radius: 16px; padding: 18px 18px 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, .25); transition: top .25s ease, left .25s ease; }
+.tour-count { font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.tour-card h3 { margin: 6px 0 6px; font-size: 1.1rem; }
+.tour-card p { margin: 0 0 14px; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.tour-actions { display: flex; gap: 8px; align-items: center; }
+.tour-actions span { flex: 1; }
+.tour-actions [hidden] { display: none; }
+@media (max-width: 880px) { .account-link .chev { display: none; } }
+/* Điện thoại: menu tài khoản trải ngang, canh theo header */
+@media (max-width: 600px) { .account-menu { position: static; } .account-drop { left: 12px; right: 12px; top: calc(100% + 6px); width: auto; max-width: none; } }

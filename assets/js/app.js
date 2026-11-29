@@ -6,7 +6,7 @@
   // ---------- Tiện ích ----------
   const esc = (v) =>
     String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const ic = (name) => `<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=20261129g#${name}"/></svg>`;
+  const ic = (name) => `<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=20261129j#${name}"/></svg>`;
   const money = (n) => Number(n).toLocaleString("vi-VN") + "đ";
   // Phụ thu theo cân nặng: dưới 10 kg giá niêm yết, 10–20 kg +30%, trên 20 kg +60%
   const WEIGHT_TIERS = [1, 1.3, 1.6];
@@ -94,6 +94,11 @@
   async function refreshBookingCount() {
     const badge = $("#booking-count");
     if (!badge) return;
+    // Tài khoản quản trị không có lịch hẹn cá nhân: lịch đặt hộ khách quản lý trong trang Quản trị
+    if (await DB.isAdmin()) {
+      badge.hidden = true;
+      return;
+    }
     const count = await DB.countMyBookings();
     badge.textContent = count;
     badge.hidden = count === 0;
@@ -114,27 +119,184 @@
     </a>`;
 
   // ---------- Header ----------
+  // ---------- Menu tài khoản (nút góc phải): vai trò, lịch hẹn sắp tới, đăng xuất ngay tại chỗ ----------
   async function refreshAccountLink() {
     const label = $("#account-label");
-    if (!label) return;
+    const drop = $("#account-drop");
+    if (!label || !drop) return;
+    let auth = { loggedIn: false, user: null };
+    let admin = false;
+    let name = "";
+    let upcoming = [];
     try {
-      const auth = await DB.getAuth();
-      if (!auth.loggedIn) {
-        label.textContent = "Đăng nhập";
-        $("#account-link").href = "login.html";
-        return;
+      auth = await DB.getAuth();
+      if (auth.loggedIn) admin = await DB.isAdmin();
+      if (auth.loggedIn && !admin) {
+        const p = await DB.getProfile().catch(() => null);
+        name = (p && p.full_name) || auth.email.split("@")[0];
       }
-      $("#account-link").href = "account.html";
-      if (await DB.isAdmin()) {
-        label.textContent = "Quản trị";
-        $("#account-link").href = "admin.html";
-        return;
+      // Lịch sắp tới của khách (kể cả phiên khách chưa đăng ký); admin không có lịch riêng
+      if (auth.user && !admin) {
+        const list = await DB.getMyBookings().catch(() => []);
+        upcoming = list.filter((b) => ["pending", "confirmed"].includes(b.status) && (b.end_date || b.booking_date) >= todayISO());
       }
-      const profile = await DB.getProfile().catch(() => null);
-      label.textContent = (profile && profile.full_name) || auth.email.split("@")[0];
-    } catch {
-      label.textContent = "Đăng nhập";
+    } catch {}
+    label.textContent = !auth.loggedIn ? "Đăng nhập" : admin ? "Quản trị" : name;
+    const item = (href, icon, text, extra = "") => `<a href="${href}" role="menuitem">${ic(icon)}<span>${text}</span>${extra}</a>`;
+    const tourBtn = `<button type="button" role="menuitem" data-act="tour">${ic("star")}<span>Xem lại hướng dẫn nhanh</span></button>`;
+    const logoutBtn = `<button type="button" role="menuitem" data-act="logout" class="danger">${ic("logout")}<span>Đăng xuất</span></button>`;
+    const bookingList = upcoming.length
+      ? `<div class="acc-bookings"><span class="acc-title">Lịch hẹn sắp tới</span>${upcoming
+          .slice(0, 3)
+          .map(
+            (b) => `<a href="bookings.html" role="menuitem"><strong>${esc(b.services ? b.services.name : "Lịch hẹn")}</strong><small>${dateVN(b.booking_date)}${b.end_date ? " → " + dateVN(b.end_date) : ""} · ${String(b.booking_time).slice(0, 5)} · ${STATUS[b.status] || ""}</small></a>`
+          )
+          .join("")}</div>`
+      : "";
+    let html;
+    if (!auth.loggedIn) {
+      html = `<div class="acc-head"><span class="acc-role">Khách</span><strong>Bạn chưa đăng nhập</strong><small>${upcoming.length ? "Lịch hẹn đang lưu trên trình duyệt này" : "Đặt lịch không cần tài khoản"}</small></div>
+        ${bookingList}
+        <div class="acc-items">${item("login.html", "user", "Đăng nhập")}${item("register.html", "users", "Tạo tài khoản")}${upcoming.length ? item("bookings.html", "calendar", "Lịch hẹn trên trình duyệt này") : ""}${tourBtn}</div>`;
+    } else if (admin) {
+      html = `<div class="acc-head"><span class="acc-role admin">Quản trị viên</span><strong>Tài khoản quản trị</strong><small>Lịch hẹn của khách quản lý trong trang Quản trị</small></div>
+        <div class="acc-items">${item("admin.html", "shield", "Trang quản trị")}${item("admin.html#tao-lich", "calendar", "Tạo lịch hẹn cho khách")}${item("account.html", "lock", "Đổi mật khẩu")}${tourBtn}${logoutBtn}</div>`;
+    } else {
+      html = `<div class="acc-head"><span class="acc-role">Khách hàng</span><strong>${esc(name)}</strong><small>${esc(auth.email)}</small></div>
+        ${bookingList}
+        <div class="acc-items">${item("account.html", "user", "Tài khoản của tôi")}${item("bookings.html", "calendar", "Lịch hẹn của tôi", upcoming.length ? `<span class="badge">${upcoming.length}</span>` : "")}${item("services.html", "paw", "Đặt lịch mới")}${tourBtn}${logoutBtn}</div>`;
     }
+    drop.innerHTML = html;
+  }
+
+  function initAccountMenu() {
+    const btn = $("#account-link");
+    const drop = $("#account-drop");
+    if (!btn || !drop) return;
+    const close = () => {
+      drop.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+    };
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = drop.hidden;
+      drop.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    drop.addEventListener("click", async (e) => {
+      const b = e.target.closest("button[data-act]");
+      if (!b) return;
+      close();
+      if (b.dataset.act === "tour") startTour(true);
+      if (b.dataset.act === "logout") {
+        await DB.signOut();
+        toast("Đã đăng xuất.");
+        if (["account", "admin", "bookings"].includes(page)) location.href = "index.html";
+        else setTimeout(() => location.reload(), 400);
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!drop.hidden && !e.target.closest("#account-menu")) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !drop.hidden) {
+        close();
+        btn.focus();
+      }
+    });
+  }
+
+  // ---------- Hướng dẫn nhanh lần đầu (xem lại trong menu tài khoản) ----------
+  const TOUR_KEY = "momo-tour-v1";
+  const TOUR_STEPS = [
+    { sel: ".nav", mobile: ".nav-toggle", title: "Menu chính", text: "Rê chuột vào Về chúng tôi, Dịch vụ & Giá, Cẩm nang để mở các mục chi tiết. Trên điện thoại, bấm ☰ để mở menu." },
+    { sel: "#header-book", mobile: ".nav-toggle", title: "Đặt lịch trong 1 phút", text: "Chọn gói, điền thông tin bé và ngày giờ. Không cần tạo tài khoản; lễ tân xác nhận qua Zalo trong 30 phút." },
+    { sel: "#account-menu", title: "Tài khoản & lịch hẹn", text: "Bấm vào đây để đăng nhập, xem lịch hẹn sắp tới, đăng xuất hoặc xem lại hướng dẫn này." },
+    { sel: ".social-rail", title: "Liên hệ nhanh", text: "Chat Zalo, Messenger hoặc gọi hotline 0968 198 406. Facebook, Instagram, YouTube của tiệm cũng ở đây." },
+    { sel: ".cb-launcher", title: "Trợ lý Momo (AI)", text: "Hỏi giá, giờ mở cửa, cách chăm bé… Trợ lý trả lời ngay, cần người thật thì chuyển sang Zalo." },
+  ];
+  let tourState = null;
+  function endTour() {
+    if (!tourState) return;
+    tourState.layer.remove();
+    window.removeEventListener("resize", tourState.place);
+    window.removeEventListener("scroll", tourState.place, true);
+    document.removeEventListener("keydown", tourState.key);
+    tourState = null;
+    try {
+      localStorage.setItem(TOUR_KEY, "1");
+    } catch {}
+  }
+  function startTour(force = false) {
+    if (tourState || page === "admin") return;
+    if (!force) {
+      try {
+        if (localStorage.getItem(TOUR_KEY)) return;
+      } catch {
+        return;
+      }
+    }
+    const small = window.matchMedia("(max-width: 880px)").matches;
+    const visible = (el) => el && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden";
+    const steps = TOUR_STEPS.map((s) => ({ ...s, el: document.querySelector(small && s.mobile ? s.mobile : s.sel) })).filter(
+      (s, i, arr) => visible(s.el) && arr.findIndex((x) => x.el === s.el) === i
+    );
+    if (!steps.length) return;
+    const layer = document.createElement("div");
+    layer.className = "tour";
+    layer.innerHTML = `<div class="tour-ring"></div><div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+      <span class="tour-count"></span><h3 id="tour-title"></h3><p></p>
+      <div class="tour-actions"><button type="button" class="btn btn-small btn-outline" data-t="skip">Bỏ qua</button><span></span><button type="button" class="btn btn-small btn-outline" data-t="prev">Quay lại</button><button type="button" class="btn btn-small" data-t="next">Tiếp</button></div></div>`;
+    document.body.append(layer);
+    const ring = layer.querySelector(".tour-ring");
+    const card = layer.querySelector(".tour-card");
+    let i = 0;
+    const place = () => {
+      const r = steps[i].el.getBoundingClientRect();
+      const pad = 6;
+      Object.assign(ring.style, { top: r.top - pad + "px", left: r.left - pad + "px", width: r.width + pad * 2 + "px", height: r.height + pad * 2 + "px" });
+      const cw = Math.min(320, window.innerWidth - 24);
+      card.style.width = cw + "px";
+      const ch = card.offsetHeight;
+      let top = r.bottom + 14;
+      if (top + ch > window.innerHeight - 12) top = Math.max(12, r.top - ch - 14);
+      let left = r.left + r.width / 2 - cw / 2;
+      if (r.left < 120) left = r.right + 14 <= window.innerWidth - cw - 12 ? r.right + 14 : left;
+      if (r.left < 120 && r.right + 14 + cw < window.innerWidth) top = Math.min(Math.max(12, r.top), window.innerHeight - ch - 12);
+      left = Math.max(12, Math.min(left, window.innerWidth - cw - 12));
+      Object.assign(card.style, { top: top + "px", left: left + "px" });
+    };
+    const show = () => {
+      const s = steps[i];
+      card.querySelector(".tour-count").textContent = `Hướng dẫn nhanh · ${i + 1}/${steps.length}`;
+      card.querySelector("h3").textContent = s.title;
+      card.querySelector("p").textContent = s.text;
+      card.querySelector('[data-t="prev"]').hidden = i === 0;
+      card.querySelector('[data-t="next"]').textContent = i === steps.length - 1 ? "Bắt đầu sử dụng" : "Tiếp";
+      place();
+      card.querySelector('[data-t="next"]').focus();
+    };
+    const key = (e) => {
+      if (e.key === "Escape") endTour();
+      if (e.key === "ArrowRight") card.querySelector('[data-t="next"]').click();
+      if (e.key === "ArrowLeft" && i > 0) card.querySelector('[data-t="prev"]').click();
+    };
+    layer.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-t]");
+      if (!b) return;
+      if (b.dataset.t === "skip") return endTour();
+      if (b.dataset.t === "prev") i = Math.max(0, i - 1);
+      if (b.dataset.t === "next") {
+        if (i === steps.length - 1) return endTour();
+        i += 1;
+      }
+      show();
+    });
+    tourState = { layer, place, key };
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    document.addEventListener("keydown", key);
+    show();
   }
 
   function initHeader() {
@@ -524,7 +686,7 @@
   let articlesCache = null;
   async function getArticles() {
     if (!articlesCache) {
-      const res = await fetch("data/articles.json?v=20261129g");
+      const res = await fetch("data/articles.json?v=20261129j");
       if (!res.ok) throw new Error("Không tải được bài viết.");
       articlesCache = (await res.json()).sort((a, b) => b.date.localeCompare(a.date));
     }
@@ -979,6 +1141,10 @@
     };
 
     async function load() {
+      if (await DB.isAdmin()) {
+        list.innerHTML = `<div class="panel empty"><img src="assets/img/logo-mark.svg" alt=""><h2>Bạn đang dùng tài khoản quản trị</h2><p class="muted">Tài khoản quản trị không có lịch hẹn cá nhân. Lịch đặt hộ khách và toàn bộ lịch của tiệm được quản lý trong trang Quản trị.</p><a class="btn btn-brand" href="admin.html">${ic("shield")} Vào trang Quản trị</a></div>`;
+        return;
+      }
       try {
         const [bookings, reviewable] = await Promise.all([DB.getMyBookings(), DB.getReviewableBookings().catch(() => [])]);
         canReview = new Set(reviewable.map((b) => b.id));
@@ -1767,7 +1933,7 @@
     } catch {}
     if (seen) return;
     setTimeout(() => {
-      if (document.querySelector(".cb-panel:not([hidden])")) return;
+      if (document.querySelector(".cb-panel:not([hidden])") || document.querySelector(".tour")) return;
       const m = document.createElement("div");
       m.className = "promo";
       m.innerHTML = `
@@ -1804,8 +1970,11 @@
 
   // ---------- Khởi động ----------
   initHeader();
+  initAccountMenu();
   initEffects();
   refreshAccountLink();
+  // Lần đầu vào website: hiện hướng dẫn nhanh (sau khi giao diện ổn định)
+  setTimeout(() => startTour(false), 1200);
   const inits = {
     home: initHome,
     about: initAbout,

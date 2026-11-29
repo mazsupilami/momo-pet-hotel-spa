@@ -10,6 +10,18 @@
 | Instagram | https://www.instagram.com/momo_suteki/ |
 | YouTube | https://www.youtube.com/@MomoPetHotelSpa |
 
+### Tài khoản dùng thử
+
+Đăng nhập ở nút **Đăng nhập** góc phải menu (cần tích ô "Xác minh bạn là con người").
+
+| Vai trò | Email | Mật khẩu |
+|---|---|---|
+| Khách thử 1 | khachthu.momo@example.com | Momo-v0lh2C7blg |
+| Khách thử 2 | khachthu2.momo@example.com | @Momo2911 |
+| Quản trị | thandongdatviet@gmail.com | @Momospa |
+
+Gợi ý thử: khách đặt lịch (khách sạn chọn ngày nhận, ngày trả) → lịch tự hiện ở trang Quản trị → admin chuyển lịch sang "Hoàn thành" → khách vào lại gói đó để viết đánh giá kèm ảnh bé. Các tài khoản này chỉ dùng cho bài thi; mật khẩu sẽ được đổi sau khi chấm.
+
 ---
 
 ## 1. Mô tả dự án
@@ -56,6 +68,8 @@ Website có 14 trang. Tất cả các trang khách dùng chung header (menu) và
 | 24 | Chạy kiểm thử phía Quản trị | Đạt các bước; sửa lỗi admin sửa hồ sơ khách |
 | 25 | Có nên bỏ "Tải file .ics"? | Gộp thành một nút "Thêm vào lịch", giữ link nhỏ cho iPhone/Outlook |
 | 26 | Vì sao thanh dọc trên điện thoại ít kênh hơn? Kiểm tra lần cuối trước khi nộp | Giải thích thiết kế; kiểm tra repo Public, 14 trang, API, giao diện điện thoại; chụp lại ảnh báo cáo |
+| 27 | Đăng xuất không được, không tạo được tài khoản khách | Sửa đăng xuất (Supabase trả 403), trang Đăng ký báo rõ; kiểm tra đủ module tài khoản cùng người dùng |
+| 28 | Ghi tài khoản vào báo cáo; hướng dẫn nhanh, menu tài khoản, tách lịch hẹn của admin | Mục Tài khoản dùng thử; hướng dẫn 5 bước; menu tài khoản sổ xuống; admin không có lịch hẹn cá nhân |
 
 | Trang chủ | Về chúng tôi |
 |---|---|
@@ -150,6 +164,8 @@ Mã tạo bảng và quy tắc bảo mật (Row Level Security) nằm trong `sup
 - **Thời tiết Sài Gòn**: Open-Meteo, kèm lời khuyên chăm sóc bé theo nhiệt độ, mưa, UV.
 - **Thêm vào lịch**: một nút "Thêm vào lịch" (Google Calendar), kèm link nhỏ tải file lịch cho iPhone/Outlook, có nhắc trước 2 tiếng.
 - **Lưu trú nhiều ngày**: form đặt lịch tự đổi theo loại gói. Khách sạn chọn ngày nhận, ngày trả, giờ nhận, chế độ ăn, thuốc; trông giữ chọn từ ngày đến ngày; spa giữ ngày và giờ. Tạm tính tiền hiện ngay (số đêm × giá × hệ số cân nặng, giảm 10% từ 5 đêm). Trang Lịch hẹn, Quản trị (doanh thu, lịch hôm nay gồm bé đang lưu trú), Telegram và nút thêm vào lịch đều hiện khoảng ngày.
+- **Menu tài khoản sổ xuống** (học từ website của bạn cùng lớp): hiện vai trò (Khách / Khách hàng / Quản trị viên), 3 lịch hẹn sắp tới, các mục nhanh, đăng xuất ngay trong menu.
+- **Hướng dẫn nhanh lần đầu**: 5 bước giới thiệu menu, đặt lịch, tài khoản, liên hệ nhanh, trợ lý AI; xem lại trong menu tài khoản.
 - **Chống spam**: Cloudflare Turnstile qua CAPTCHA của Supabase Auth cho đặt lịch, đăng nhập, đăng ký, quên mật khẩu.
 
 ### 3.6. Nhúng

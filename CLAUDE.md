@@ -33,6 +33,9 @@ Website thương hiệu hư cấu **Momo Pet Hotel & Spa** (khách sạn và spa
 - Loại gói xác định theo `unit`: "đêm" = khách sạn, "ngày" = trông giữ, còn lại theo lần (`svcKind()` trong `app.js`). Tạm tính dùng `estimateBooking()` ở form, trang Lịch hẹn và doanh thu Quản trị; sửa công thức giá thì sửa một chỗ này.
 - Trigger `bookings_guard` mới nhất nằm trong `supabase/qa_fixes.sql`; sửa luật lịch hẹn thì sửa file này.
 - Trang Quản trị hiện vai trò "Quản trị viên", không in email ra màn hình (email chỉ trong tooltip).
+- Nút tài khoản ở header là menu sổ xuống (`refreshAccountLink()`, `initAccountMenu()` trong `app.js`); đăng xuất gọi `DB.signOut()` (luôn xóa phiên trên trình duyệt kể cả khi Supabase báo lỗi).
+- Hướng dẫn nhanh: `TOUR_STEPS` trong `app.js`; thêm bước thì trỏ tới phần tử luôn có trên mọi trang khách.
+- Tài khoản quản trị không hiện lịch hẹn cá nhân ở trang khách; lịch đặt hộ khách chỉ quản lý trong `admin.html`.
 - Bài cẩm nang nằm trong `data/articles.json` (slug, title, category, date, image, excerpt, content). Thêm bài mới thì thêm vào file này, không tạo trang HTML mới.
 - Icon dùng `assets/img/icons.svg?v=…#tên`; khi thêm icon mới vào sprite, tăng số `?v=` trong `ic()` của `tools/gen_pages.py`, `app.js`, `chatbot.js`.
 - Chatbot nằm ở `assets/js/chatbot.js`: câu gõ tự do gửi tới Edge Function `supabase/functions/chat/index.ts` (Gemini), nút câu hỏi nhanh và trường hợp AI lỗi dùng luật từ khóa, giá đọc qua `DB.getServices()`; không gắn vào trang Quản trị. Khóa Gemini chỉ đặt trong Supabase Secrets (`GEMINI_API_KEY`), không bao giờ ghi vào file. Câu trả lời của AI phải qua `aiHtml()` (escape, chỉ cho link nội bộ và Zalo). Sửa thông tin cửa hàng thì sửa cả `systemPrompt()` trong function.

@@ -304,3 +304,14 @@ Ghi lại thứ tự các prompt trong cuộc trò chuyện với Claude Code v�
 - Thử trên website thật: admin đăng xuất được; người dùng tự đăng ký "Khách thử 2" (Claude không nhập mật khẩu, không tích ô xác minh); trang Tài khoản, sửa hồ sơ, form tự điền, chặn trang Quản trị, khách đăng xuất, đăng nhập sai/đúng đều đạt.
 - Lưu ý: trình duyệt có thể giữ trang cũ tới 10 phút sau khi cập nhật; dùng Ctrl+F5 nếu thấy lỗi cũ.
 - Phía admin: đăng nhập vào thẳng trang Quản trị; tab Khách hàng có "Khách thử 2", không còn dòng quản trị; admin đăng xuất xong mở lại `admin.html` bị chuyển về đăng nhập.
+
+## Prompt 28 — Tài khoản trong báo cáo, hướng dẫn nhanh, menu tài khoản, lịch hẹn của admin (29/11/2026)
+
+**Prompt**: Ghi cả tài khoản (khách và admin) vào BAOCAO.md. Học website hacipupu.pages.dev: lần đầu vào có hướng dẫn sử dụng, xem lại được trong phần đăng nhập; bấm vào phần đăng nhập sổ ra lịch hẹn, vai trò đang đăng nhập, đăng xuất ngay tại đó. Tài khoản quản trị không nên hiện lịch hẹn đã đặt hộ khách.
+
+**Kết quả**:
+- BAOCAO.md có mục "Tài khoản dùng thử" (2 khách, 1 quản trị) và gợi ý thử nhanh.
+- Menu tài khoản: nút ở header mở menu theo vai trò. Chưa đăng nhập: Đăng nhập, Tạo tài khoản, lịch trên trình duyệt (nếu có). Khách hàng: tên, email, 3 lịch sắp tới, Tài khoản của tôi, Lịch hẹn của tôi, Đặt lịch mới, Đăng xuất. Quản trị: Trang quản trị, Tạo lịch hẹn cho khách, Đổi mật khẩu, Đăng xuất. Đóng bằng Esc hoặc bấm ra ngoài; điện thoại trải ngang dưới header.
+- Hướng dẫn nhanh: tự hiện lần đầu (5 bước trên máy tính, 4 bước trên điện thoại), có Bỏ qua / Quay lại / Tiếp, phím mũi tên và Esc; nhớ đã xem; xem lại trong menu tài khoản; pop-up ưu đãi không chồng lên hướng dẫn.
+- Admin: huy hiệu Lịch hẹn ẩn, trang Lịch hẹn của tôi hiện thông báo và nút vào trang Quản trị.
+- Thử trên máy: hướng dẫn đủ bước, lưu trạng thái, xem lại được; menu tài khoản khi chưa đăng nhập; điện thoại không tràn ngang (sửa menu lệch ra ngoài mép trái).

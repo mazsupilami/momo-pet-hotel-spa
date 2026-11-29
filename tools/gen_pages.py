@@ -19,7 +19,7 @@ YOUTUBE_VIDEO = "BGgRwsH_8vE"  # video giới thiệu Momo trên kênh YouTube c
 MAP_Q = "177+T%C3%B4n+Th%E1%BA%A5t+Thuy%E1%BA%BFt,+Kh%C3%A1nh+H%E1%BB%99i,+H%E1%BB%93+Ch%C3%AD+Minh"
 
 
-ICON_V = "20261129g"
+ICON_V = "20261129j"
 
 
 def ic(name):
@@ -39,7 +39,7 @@ def head(title, desc):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261129g">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261129j">
 </head>"""
 
 
@@ -107,8 +107,11 @@ HEADER = f"""
         <a class="nav-link" href="contact.html" data-nav="contact">Liên hệ</a>
       </nav>
       <div class="header-actions">
-        <a class="account-link" href="login.html" data-nav="account" id="account-link">{ic('user')}<span id="account-label">Đăng nhập</span></a>
-        <a href="services.html" class="btn">{ic('calendar')} Đặt lịch</a>
+        <div class="account-menu" id="account-menu">
+          <button type="button" class="account-link" data-nav="account" id="account-link" aria-haspopup="true" aria-expanded="false" aria-controls="account-drop">{ic('user')}<span id="account-label">Đăng nhập</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="account-drop" id="account-drop" hidden></div>
+        </div>
+        <a href="services.html" class="btn" id="header-book">{ic('calendar')} Đặt lịch</a>
         <button class="nav-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav">☰</button>
       </div>
     </div>
@@ -181,10 +184,10 @@ FOOTER = f"""
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-  <script src="assets/js/config.js?v=20261129g"></script>
-  <script src="assets/js/db.js?v=20261129g"></script>
-  <script src="assets/js/app.js?v=20261129g"></script>
-  <script src="assets/js/chatbot.js?v=20261129g"></script>
+  <script src="assets/js/config.js?v=20261129j"></script>
+  <script src="assets/js/db.js?v=20261129j"></script>
+  <script src="assets/js/app.js?v=20261129j"></script>
+  <script src="assets/js/chatbot.js?v=20261129j"></script>
 </body>
 </html>
 """
@@ -233,7 +236,7 @@ ADMIN_HEADER = f"""
   </header>
 """
 
-SCRIPTS = FOOTER[FOOTER.index('  <div class="toast"'):].replace('  <script src="assets/js/chatbot.js?v=20261129g"></script>\n', '')
+SCRIPTS = FOOTER[FOOTER.index('  <div class="toast"'):].replace('  <script src="assets/js/chatbot.js?v=20261129j"></script>\n', '')
 ADMIN_FOOTER = """
   <footer class="admin-footer">
     <div class="container">© 2026 Momo Pet Hotel &amp; Spa · Trang quản trị nội bộ · <a href="index.html">Về website</a></div>
