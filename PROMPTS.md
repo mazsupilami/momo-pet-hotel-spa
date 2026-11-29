@@ -292,3 +292,4 @@ Ghi lại thứ tự các prompt trong cuộc trò chuyện với Claude Code v�
 - Đề yêu cầu nộp link GitHub (có báo cáo, mã nguồn, để Public) và link website đã deploy. Repo Public; 14 trang, BAOCAO.md, README.md trên GitHub Pages đều trả về 200; mọi trang khách có menu liên kết và logo; Google Map và 2 video YouTube đã nhúng.
 - Kiểm tra trên website thật: dịch vụ đọc từ Supabase, thời tiết (Open-Meteo), chatbot AI Gemini, gợi ý địa chỉ và phí đưa đón (Nominatim, OSRM), tạm tính lưu trú, Turnstile. Điện thoại: 8 trang không tràn ngang ở khung 375px.
 - Chụp lại 12 ảnh màn hình từ website đã deploy (kể cả pop-up ưu đãi) cho BAOCAO.md.
+- (Giữa chừng) Tab Khách hàng hiện cả tài khoản quản trị "(chưa có tên) Quản trị" vì hàm lấy mọi tài khoản email. Đã lọc bỏ tài khoản quản trị khỏi tab này.

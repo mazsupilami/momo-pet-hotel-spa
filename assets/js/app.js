@@ -6,7 +6,7 @@
   // ---------- Tiện ích ----------
   const esc = (v) =>
     String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const ic = (name) => `<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=20261129e#${name}"/></svg>`;
+  const ic = (name) => `<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=20261129f#${name}"/></svg>`;
   const money = (n) => Number(n).toLocaleString("vi-VN") + "đ";
   // Phụ thu theo cân nặng: dưới 10 kg giá niêm yết, 10–20 kg +30%, trên 20 kg +60%
   const WEIGHT_TIERS = [1, 1.3, 1.6];
@@ -524,7 +524,7 @@
   let articlesCache = null;
   async function getArticles() {
     if (!articlesCache) {
-      const res = await fetch("data/articles.json?v=20261129e");
+      const res = await fetch("data/articles.json?v=20261129f");
       if (!res.ok) throw new Error("Không tải được bài viết.");
       articlesCache = (await res.json()).sort((a, b) => b.date.localeCompare(a.date));
     }
@@ -1590,7 +1590,8 @@
         panel.innerHTML = `<p class="loading">Đang tải khách hàng…</p>`;
         let list;
         try {
-          list = await DB.adminListCustomers();
+          // Tab dành cho khách hàng: bỏ tài khoản quản trị khỏi danh sách
+          list = (await DB.adminListCustomers()).filter((c) => !c.is_admin);
         } catch (err) {
           panel.innerHTML = `<p class="notice error">${esc(err.message)}</p>`;
           return;
@@ -1609,7 +1610,7 @@
             ? shown
                 .map(
                   (c) => `<tr data-id="${esc(c.id)}">
-                    <td><strong>${esc(c.full_name || "(chưa có tên)")}</strong>${c.is_admin ? ' <span class="chip">Quản trị</span>' : ""}<span class="sub">${esc(c.email)}</span></td>
+                    <td><strong>${esc(c.full_name || "(chưa có tên)")}</strong><span class="sub">${esc(c.email)}</span></td>
                     <td>${esc(c.phone || "—")}</td>
                     <td>${dateVN(String(c.created_at).slice(0, 10))}</td>
                     <td>${Number(c.bookings_count)}</td>
