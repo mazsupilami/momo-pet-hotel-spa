@@ -64,7 +64,7 @@ HEADER = f"""
           <div class="mega mega-2">
             <div class="mega-col">
               <span class="mega-title">Momo Pet Hotel &amp; Spa</span>
-              <a href="about.html#cau-chuyen"><strong>Câu chuyện Momo</strong><small>Từ chú chó Momo đến tiệm thú cưng</small></a><a href="about.html#co-so-vat-chat"><strong>Cơ sở vật chất</strong><small>Phòng spa, phòng nghỉ, sân chơi</small></a><a href="about.html#doi-ngu"><strong>Đội ngũ</strong><small>Thợ grooming, nhân viên chăm sóc</small></a>
+              <a href="about.html#cau-chuyen"><strong>Câu chuyện Momo</strong><small>Từ cô chó Momo đến tiệm thú cưng</small></a><a href="about.html#co-so-vat-chat"><strong>Cơ sở vật chất</strong><small>Phòng spa, phòng nghỉ, sân chơi</small></a><a href="about.html#doi-ngu"><strong>Đội ngũ</strong><small>Thợ grooming, nhân viên chăm sóc</small></a>
             </div>
             <div class="mega-col">
               <span class="mega-title">Uy tín &amp; minh bạch</span>
@@ -450,13 +450,13 @@ page("index.html", "home", "Khách sạn & Spa thú cưng tại Khánh Hội, TP
 page("about.html", "about", "Về chúng tôi",
      "Câu chuyện, cơ sở vật chất, đội ngũ và bảng giá của Momo Pet Hotel & Spa tại Phường Khánh Hội, TP.HCM.",
      page_hero("momo-sea.jpg", "Về chúng tôi", "Về Momo Pet Hotel &amp; Spa",
-               "Bắt đầu từ một chú chó tên Momo, chúng tôi xây dựng nơi mà chính mình cũng yên tâm gửi gắm thú cưng.") + f"""
+               "Bắt đầu từ một cô chó tên Momo, chúng tôi xây dựng nơi mà chính mình cũng yên tâm gửi gắm thú cưng.") + f"""
     <section class="section" id="cau-chuyen">
       <div class="container split wide-left">
         <div>
           <span class="eyebrow">Câu chuyện thương hiệu</span>
-          <h2>Bắt đầu từ chú chó tên Momo</h2>
-          <p>Năm 2019, nhà sáng lập phải đi công tác hai tuần và không tìm được nơi gửi Momo, chú chó nhỏ của gia đình, mà mình thật sự tin tưởng. Momo về nhà gầy đi và sợ người lạ suốt nhiều ngày.</p>
+          <h2>Bắt đầu từ cô chó tên Momo</h2>
+          <p>Năm 2019, nhà sáng lập phải đi công tác hai tuần và không tìm được nơi gửi Momo, cô chó nhỏ của gia đình, mà mình thật sự tin tưởng. Momo về nhà gầy đi và sợ người lạ suốt nhiều ngày.</p>
           <p>Năm 2020, Momo Pet Hotel &amp; Spa ra đời tại Phường Khánh Hội với 6 phòng nghỉ và một bàn tắm. Quy tắc đầu tiên vẫn giữ đến hôm nay: mỗi bé được chăm như thú cưng của chính nhân viên.</p>
           <p>Gương mặt trên logo của chúng tôi chính là Momo: lông đen vện vàng, một tai dựng một tai cụp, mõm đã bạc nhưng lúc nào cũng lè lưỡi cười. Momo là linh vật và cũng là “quản lý” đầu tiên của tiệm.</p>
           <ul class="checklist">
@@ -466,7 +466,7 @@ page("about.html", "about", "Về chúng tôi",
           </ul>
         </div>
         <figure style="margin:0">
-          <img class="photo tall" style="object-position:50% 80%" src="assets/img/photos/momo-portrait.jpg" alt="Momo, chú chó đen vện vàng lè lưỡi, linh vật của tiệm" loading="lazy">
+          <img class="photo tall" style="object-position:50% 80%" src="assets/img/photos/momo-portrait.jpg" alt="Momo, cô chó đen vện vàng lè lưỡi, linh vật của tiệm" loading="lazy">
           <figcaption class="muted center" style="margin-top:10px">Momo ngoài đời, gương mặt trên logo của tiệm.</figcaption>
         </figure>
       </div>

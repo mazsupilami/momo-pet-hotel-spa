@@ -50,7 +50,7 @@ Ghi lại thứ tự các prompt trong cuộc trò chuyện với Claude Code v�
 **Prompt**: Momo là tên chú chó của người dùng, không phải mèo. Tìm ảnh mặt tiền cửa hàng dịch vụ thú cưng ở TP.HCM. Đổi địa chỉ thành 177 Tôn Thất Thuyết, Phường Khánh Hội, TP. Hồ Chí Minh. Tên các bé và đội ngũ hư cấu được giữ. Giao diện cần mang tính thương mại và chuyên nghiệp hơn. (Giữa chừng người dùng báo đã bật đăng nhập ẩn danh và chạy `update_images.sql`.)
 
 **Kết quả**:
-- Vẽ lại logo thành gương mặt chú chó Momo (giữ nguyên tên 3 file logo nên mọi trang tự cập nhật).
+- Vẽ lại logo thành gương mặt cô chó Momo (giữ nguyên tên 3 file logo nên mọi trang tự cập nhật).
 - Không tìm được ảnh mặt tiền cửa hàng thú cưng ở TP.HCM có giấy phép miễn phí; dùng ảnh chó mèo trước cửa kính cửa hàng (Pexels) và ảnh chú chó trên xe máy giữa phố Việt Nam. Thêm ảnh Momo (chó) và ảnh chuyên viên chăm sóc.
 - Thiết kế lại toàn bộ: màu xanh ngọc và cam, font Be Vietnam Pro, thanh thông tin trên cùng, header có hotline và nút Đặt lịch, banner kèm số liệu, thẻ dịch vụ có giá, quy trình 4 bước, đánh giá khách hàng, hỏi đáp, dải kêu gọi, footer 4 cột, nút gọi nổi, bộ icon SVG riêng.
 - Đổi địa chỉ trên mọi trang; Google Map trỏ đúng 177 Tôn Thất Thuyết, có nút Chỉ đường.
@@ -332,3 +332,15 @@ Ghi lại thứ tự các prompt trong cuộc trò chuyện với Claude Code v�
 **Prompt**: Dự án đã sẵn sàng nộp chưa? Kiểm tra lần cuối và đưa 2 link website, GitHub để nộp.
 
 **Kết quả**: chụp lại 12 ảnh màn hình theo menu mới (thêm tham số `?notour`, `?nopromo` để ảnh không bị hướng dẫn và pop-up che); kiểm tra repo Public và đã đồng bộ, các trang trên GitHub Pages trả về 200, website chạy bản mới nhất, báo cáo đủ 5 nội dung theo đề.
+
+## Prompt 31 — Hướng dẫn nhanh còn bật không (29/11/2026)
+
+**Prompt**: Đã bật lại hướng dẫn sử dụng nhanh chưa, lúc trước nói tắt để chụp màn hình?
+
+**Kết quả**: kiểm tra trên website thật, xóa trạng thái "đã xem" rồi tải lại: hướng dẫn tự hiện ("Hướng dẫn nhanh · 1/5"). Hướng dẫn chưa từng bị tắt cho khách; chỉ ẩn khi link có `?notour` (dùng khi chụp ảnh) và với tài khoản admin.
+
+## Prompt 32 — Momo là giống cái (29/11/2026)
+
+**Prompt**: Momo là giống cái, sửa "chú chó" thành "cô chó".
+
+**Kết quả**: đổi cách gọi Momo thành "cô chó" ở trang Về chúng tôi (tiêu đề, câu chuyện, mô tả ảnh), menu sổ xuống "Câu chuyện Momo" và các file BAOCAO, PRD, DESIGN, CLAUDE, PROMPTS; sinh lại các trang bằng `tools/gen_pages.py`. Các bé khác trong ảnh dịch vụ vẫn gọi "chú chó" vì không phải Momo.

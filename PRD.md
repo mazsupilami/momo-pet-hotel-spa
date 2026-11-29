@@ -6,7 +6,7 @@ Tài liệu yêu cầu sản phẩm (Product Requirements Document). File này t
 
 - **Tên**: Momo Pet Hotel & Spa (thương hiệu hư cấu, tạo riêng cho bài thi).
 - **Lĩnh vực**: khách sạn và spa chăm sóc thú cưng (chó, mèo).
-- **Câu chuyện**: mở cửa năm 2020 tại Phường Khánh Hội, TP.HCM, bắt đầu từ Momo, chú chó của gia đình người sáng lập. Gương mặt Momo là logo của thương hiệu.
+- **Câu chuyện**: mở cửa năm 2020 tại Phường Khánh Hội, TP.HCM, bắt đầu từ Momo, cô chó của gia đình người sáng lập. Gương mặt Momo là logo của thương hiệu.
 - **Địa chỉ**: 177 Tôn Thất Thuyết, Phường Khánh Hội, TP. Hồ Chí Minh.
 - **Slogan**: "Chăm sóc chuẩn spa, yêu thương như ở nhà."
 - **Logo**: `assets/img/logo.svg` (nền sáng), `assets/img/logo-light.svg` (nền tối), `assets/img/logo-mark.svg` (favicon). Logo được tạo trước khi dựng trang và mọi trang đều dùng đúng các file này.

@@ -21,7 +21,7 @@ Website thương hiệu hư cấu **Momo Pet Hotel & Spa** (khách sạn và spa
 - Mọi ô mật khẩu có nút mắt hiện/ẩn (`.pw-wrap` + `.pw-toggle`, dùng `pw_field()` trong `tools/gen_pages.py` hoặc `pwField()` trong `app.js`). Header và footer sinh từ cùng một mẫu, sửa một trang thì sửa tất cả.
 - Tài khoản admin không thấy form đặt lịch và form đánh giá của khách; admin tạo lịch hộ khách ở tab "Tạo lịch hẹn" (`admin.html#tao-lich`).
 - Khi đổi CSS hoặc JS, tăng số `?v=` trong thẻ `<link>`/`<script>` để trình duyệt không dùng bản cũ.
-- Chỉ dùng logo trong `assets/img/`. Không vẽ logo mới. Ảnh thật của chú chó Momo chỉ dùng ở trang Về chúng tôi; các trang khác dùng ảnh dịch vụ từ Unsplash/Pexels.
+- Chỉ dùng logo trong `assets/img/`. Không vẽ logo mới. Ảnh thật của cô chó Momo chỉ dùng ở trang Về chúng tôi; các trang khác dùng ảnh dịch vụ từ Unsplash/Pexels.
 - Footer chỉ ghi "© 2026 Momo Pet Hotel & Spa", không ghi nguồn ảnh hay chữ "bài thi".
 - Liên hệ: Zalo `https://zalo.me/0968198406`, Messenger `https://m.me/61597136690392` (hằng số `ZALO`, `MESSENGER` trong `tools/gen_pages.py`).
 - Số điện thoại luôn là link `tel:`; không tự đổi sang Zalo. Thanh dọc gồm Zalo, Messenger, Gọi, vạch ngăn, Facebook, Instagram, YouTube (điện thoại chỉ hiện 3 nút đầu). Thanh trên cùng không đặt mạng xã hội.

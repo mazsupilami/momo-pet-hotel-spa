@@ -30,7 +30,7 @@ Gợi ý thử: khách đặt lịch (khách sạn chọn ngày nhận, ngày tr
 
 - **Lĩnh vực**: khách sạn và spa chăm sóc thú cưng (chó, mèo): tắm gội, cắt tỉa, phòng lưu trú có camera, trông giữ ban ngày.
 - **Thương hiệu**: **Momo Pet Hotel & Spa**, thương hiệu **hư cấu** tạo riêng cho bài thi. Chọn chủ đề thú cưng để khác với các bài bán quần áo, đồ ăn thường gặp.
-- **Câu chuyện**: tiệm ra đời từ Momo, chú chó của gia đình người làm bài. Địa chỉ: 177 Tôn Thất Thuyết, Phường Khánh Hội, TP. Hồ Chí Minh (theo đơn vị hành chính mới). Hotline 0968 198 406.
+- **Câu chuyện**: tiệm ra đời từ Momo, cô chó của gia đình người làm bài. Địa chỉ: 177 Tôn Thất Thuyết, Phường Khánh Hội, TP. Hồ Chí Minh (theo đơn vị hành chính mới). Hotline 0968 198 406.
 - **Logo**: được **tạo trước** khi dựng trang, vẽ bằng SVG theo dáng Momo thật (lông đen vện vàng, một tai dựng một tai cụp, lè lưỡi, vòng xích bạc). Mọi trang, favicon, Facebook, Instagram, YouTube đều dùng đúng logo này.
   - `assets/img/logo.svg` (nền sáng), `assets/img/logo-light.svg` (nền tối), `assets/img/logo-mark.svg` (favicon, ảnh đại diện mạng xã hội).
 - **Công nghệ**: HTML, CSS, JavaScript thuần (không framework); **Supabase** (PostgreSQL + Auth) làm database; **GitHub Pages** để deploy.
@@ -72,6 +72,8 @@ Website có 14 trang. Tất cả các trang khách dùng chung header (menu) và
 | 28 | Ghi tài khoản vào báo cáo; hướng dẫn nhanh, menu tài khoản, tách lịch hẹn của admin | Mục Tài khoản dùng thử; hướng dẫn 5 bước; menu tài khoản sổ xuống; admin không có lịch hẹn cá nhân |
 | 29 | Có cần tab Lịch hẹn khi menu tài khoản đã có? Khách không tài khoản xem lịch ở đâu, có còn lưu? | Bỏ tab Lịch hẹn; Lịch hẹn của tôi luôn trong menu tài khoản; huy hiệu lên nút tài khoản; giải thích phiên khách lưu trên trình duyệt |
 | 30 | Kiểm tra lần cuối trước khi nộp | Chụp lại ảnh theo menu mới; kiểm tra repo, website, báo cáo |
+| 31 | Đã bật lại hướng dẫn nhanh chưa? | Kiểm tra trên website thật: hướng dẫn vẫn bật cho khách, chỉ ẩn với link có `?notour` và với admin |
+| 32 | Momo là giống cái | Đổi "chú chó" thành "cô chó" Momo ở trang Về chúng tôi, menu và các file .md |
 
 | Trang chủ | Về chúng tôi |
 |---|---|
